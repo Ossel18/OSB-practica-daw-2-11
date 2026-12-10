@@ -3,6 +3,8 @@
 # Mostramos los comandos y detenemos el script si hay algún error
 set -ex
 
+# Guardamos la ruta del directorio donde se encuentra el script
+DIRECTORIO_SCRIPT="$(cd "$(dirname "$0")" && pwd)"
 # Cargamos las variables del archivo .env
 source .env
 
@@ -72,8 +74,8 @@ else
 fi
 
 # Copiamos los archivos .htaccess del repositorio
-cp ../htaccess/.htaccess /var/www/html/.htaccess
-cp ../htaccess/wp-admin.htaccess /var/www/html/wp-admin/.htaccess
+cp "$DIRECTORIO_SCRIPT/../htaccess/.htaccess" /var/www/html/.htaccess
+cp "$DIRECTORIO_SCRIPT/../htaccess/wp-admin.htaccess" /var/www/html/wp-admin/.htaccess
 
 # Sustituimos la IP provisional por la IP de administración
 sed -i "s/IP_ADMIN_HERE/$IP_ADMIN/g" /var/www/html/.htaccess
